@@ -1,7 +1,7 @@
 {
-  "name": "Aura - Personal AI Coach",
+  "name": "Aura - Самокоучинг",
   "short_name": "Aura",
-  "description": "Aura is your personalized, interactive AI companion designed to help you build habits, reflect on your days, and achieve your goals.",
+  "description": "Aura — приватное PWA-приложение для самокоучинга и прояснения сложных вопросов по 4 сферам жизни.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#080710",
