@@ -206,6 +206,20 @@ function setupEventListeners() {
         });
     }
 
+    // Toggle Summary Blueprint visibility
+    const toggleBlueprintBtn = document.getElementById("btn-toggle-blueprint");
+    const summaryBlueprintContent = document.getElementById("summary-blueprint-content");
+    if (toggleBlueprintBtn && summaryBlueprintContent) {
+        toggleBlueprintBtn.addEventListener("click", () => {
+            const isHidden = summaryBlueprintContent.classList.toggle("hidden");
+            toggleBlueprintBtn.classList.toggle("active", !isHidden);
+            const btnText = toggleBlueprintBtn.querySelector("span");
+            if (btnText) {
+                btnText.textContent = isHidden ? "Показать карту решений" : "Скрыть карту решений";
+            }
+        });
+    }
+
     // Close Detail Modal
     const closeDetailModalBtn = document.getElementById("btn-close-detail-modal");
     if (closeDetailModalBtn) {
@@ -337,6 +351,21 @@ function resetCurrentSession() {
         answers: {}
     };
     saveStateToStorage();
+    
+    // Reset toggle blueprint state
+    const toggleBlueprintBtn = document.getElementById("btn-toggle-blueprint");
+    const summaryBlueprintContent = document.getElementById("summary-blueprint-content");
+    if (summaryBlueprintContent) {
+        summaryBlueprintContent.classList.add("hidden");
+    }
+    if (toggleBlueprintBtn) {
+        toggleBlueprintBtn.classList.remove("active");
+        const btnText = toggleBlueprintBtn.querySelector("span");
+        if (btnText) {
+            btnText.textContent = "Показать карту решений";
+        }
+    }
+    
     renderActiveWizardState();
 }
 

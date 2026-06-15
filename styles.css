@@ -379,28 +379,100 @@ textarea:focus {
 .summary-card {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 20px;
+    padding: 24px 16px;
+}
+
+.congrats-sparkle {
+    text-align: center;
+    font-size: 32px;
+    color: #ffd700;
+    filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5));
+    margin-bottom: -10px;
+    animation: pulseGlow 2s infinite ease-in-out;
+}
+
+@keyframes pulseGlow {
+    0%, 100% { filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.4)); opacity: 0.9; }
+    50% { filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.8)); opacity: 1; }
 }
 
 .summary-header {
     text-align: center;
 }
 
-.success-icon {
-    font-size: 44px;
-    color: var(--success);
-    margin-bottom: 12px;
-    filter: drop-shadow(0 0 8px rgba(0, 242, 152, 0.3));
-}
-
 .summary-header h2 {
-    font-size: 22px;
-    margin-bottom: 4px;
+    font-size: 24px;
+    background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
-.summary-header p {
-    color: var(--text-secondary);
+.congrats-message {
     font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.congrats-message p {
+    margin-bottom: 12px;
+}
+
+.congrats-message p:last-of-type {
+    margin-bottom: 0;
+}
+
+.congrats-highlight {
+    font-family: 'Outfit', sans-serif;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #ffffff !important;
+    font-style: italic;
+    margin-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 14px;
+}
+
+.summary-divider {
+    border: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border-color), transparent);
+    margin: 8px 0;
+}
+
+.summary-blueprint-toggle {
+    display: flex;
+    justify-content: center;
+}
+
+.btn-toggle-blueprint {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    padding: 8px 16px;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: var(--transition-fast);
+}
+
+.btn-toggle-blueprint:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.btn-toggle-blueprint i {
+    transition: transform 0.25s ease;
+}
+
+.btn-toggle-blueprint.active i {
+    transform: rotate(180deg);
 }
 
 .summary-blueprint {

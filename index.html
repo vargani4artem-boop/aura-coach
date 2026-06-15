@@ -95,13 +95,30 @@
                 <!-- SUMMARY STATE -->
                 <div id="session-summary-state" class="state-view">
                     <div class="summary-card glass-card">
-                        <div class="summary-header">
-                            <i class="fa-solid fa-circle-check success-icon"></i>
-                            <h2>Сессия завершена</h2>
-                            <p>Ваша карта решений сформирована и сохранена в архиве.</p>
+                        <div class="congrats-sparkle">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
                         </div>
                         
-                        <div class="summary-blueprint" id="summary-blueprint-content">
+                        <div class="summary-header">
+                            <h2>Поздравляем!</h2>
+                        </div>
+                        
+                        <div class="congrats-message">
+                            <p>Ну что ж, поздравляю тебя. Ты один из немногих, кто смог ответить на все вопросы.</p>
+                            <p>Наша идея не в том, чтобы сказать тебе, что делать, а наша идея, чтобы с помощью вопросов помочь тебе посмотреть туда, куда ты можешь посмотреть, но ты сам создаёшь свою судьбу.</p>
+                            <p>И очень ценно, что ты сейчас направил своё внимание туда. Мы желаем успехов тебе в этом.</p>
+                            <p class="congrats-highlight">И помни: самым лучшим другом ты сам являешься себе.</p>
+                        </div>
+                        
+                        <hr class="summary-divider">
+                        
+                        <div class="summary-blueprint-toggle">
+                            <button id="btn-toggle-blueprint" class="btn-toggle-blueprint">
+                                <i class="fa-solid fa-chevron-down"></i> <span>Показать карту решений</span>
+                            </button>
+                        </div>
+                        
+                        <div class="summary-blueprint hidden" id="summary-blueprint-content">
                             <!-- Compiled results dynamically loaded here -->
                         </div>
                         
