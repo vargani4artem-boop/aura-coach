@@ -376,6 +376,10 @@ textarea:focus {
 }
 
 /* --- SUMMARY SCREEN --- */
+#session-summary-state {
+    justify-content: flex-start;
+}
+
 .summary-card {
     display: flex;
     flex-direction: column;
