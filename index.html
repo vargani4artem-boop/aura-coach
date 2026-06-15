@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Aura - Сократовский Коуч</title>
+    
+    <!-- PWA & SEO -->
+    <meta name="description" content="Aura — ваш личный сократовский коуч для прояснения сложных вопросов и принятия решений.">
+    <meta name="theme-color" content="#080710">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="assets/icon-192.png">
+    
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- HEADER -->
+        <header class="app-header">
+            <div class="logo-group">
+                <i class="fa-solid fa-wand-magic-sparkles logo-icon"></i>
+                <h1>Aura</h1>
+            </div>
+            <span class="privacy-badge"><i class="fa-solid fa-lock"></i> Offline</span>
+        </header>
+
+        <!-- MAIN VIEWPORTS -->
+        <main class="app-main">
+            
+            <!-- SCREEN: NEW SESSION (ACTIVE WIZARD) -->
+            <section id="screen-session" class="screen-content active">
+                
+                <!-- START STATE -->
+                <div id="session-start-state" class="state-view active">
+                    <div class="welcome-card glass-card">
+                        <h2>Проясните любой вопрос</h2>
+                        <p style="margin-bottom: 18px;">Выберите сферу, в которой вы хотите найти решение сегодня:</p>
+                        
+                        <div class="spheres-grid">
+                            <button class="btn sphere-select-btn" data-sphere-id="self">
+                                <i class="fa-solid fa-user-ninja"></i>
+                                <span>Я и здоровье</span>
+                            </button>
+                            <button class="btn sphere-select-btn" data-sphere-id="family">
+                                <i class="fa-solid fa-house-chimney"></i>
+                                <span>Семья и близкие</span>
+                            </button>
+                            <button class="btn sphere-select-btn" data-sphere-id="business">
+                                <i class="fa-solid fa-briefcase"></i>
+                                <span>Бизнес и команда</span>
+                            </button>
+                            <button class="btn sphere-select-btn" data-sphere-id="society">
+                                <i class="fa-solid fa-users"></i>
+                                <span>Люди и общество</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WIZARD STEP STATE -->
+                <div id="session-wizard-state" class="state-view">
+                    <div class="wizard-progress-bar">
+                        <div class="progress-fill" id="wizard-progress-fill"></div>
+                    </div>
+                    
+                    <div class="wizard-card glass-card">
+                        <div class="wizard-header">
+                            <span class="step-badge" id="wizard-step-badge">Вопрос 1 из 7</span>
+                            <button class="btn-icon" id="btn-cancel-session" title="Отмена"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                        
+                        <div class="wizard-body">
+                            <h3 id="wizard-question-text">С каким вопросом или задачей ты пришел сегодня?</h3>
+                            <textarea id="wizard-input-field" placeholder="Напишите ваш ответ здесь..." rows="4"></textarea>
+                        </div>
+                        
+                        <div class="wizard-footer">
+                            <button id="btn-wizard-back" class="btn btn-secondary">
+                                <i class="fa-solid fa-arrow-left"></i> Назад
+                            </button>
+                            <button id="btn-wizard-next" class="btn btn-primary" disabled>
+                                <span>Далее</span> <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUMMARY STATE -->
+                <div id="session-summary-state" class="state-view">
+                    <div class="summary-card glass-card">
+                        <div class="summary-header">
+                            <i class="fa-solid fa-circle-check success-icon"></i>
+                            <h2>Сессия завершена</h2>
+                            <p>Ваша карта решений сформирована и сохранена в архиве.</p>
+                        </div>
+                        
+                        <div class="summary-blueprint" id="summary-blueprint-content">
+                            <!-- Compiled results dynamically loaded here -->
+                        </div>
+                        
+                        <button id="btn-close-summary" class="btn btn-primary margin-top-md">
+                            <span>Готово</span> <i class="fa-solid fa-check"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- SCREEN: ARCHIVE -->
+            <section id="screen-archive" class="screen-content">
+                <div class="archive-header">
+                    <h2>Архив решений</h2>
+                </div>
+                <div class="archive-list" id="archive-list-container">
+                    <!-- Cards dynamically loaded -->
+                    <div class="empty-state" id="archive-empty-state">
+                        <i class="fa-solid fa-box-open empty-icon"></i>
+                        <p>Здесь будут храниться ваши пройденные сессии и найденные решения.</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- BOTTOM NAVIGATION -->
+        <nav class="bottom-nav">
+            <button class="nav-btn active" data-target="screen-session" id="nav-btn-session">
+                <i class="fa-solid fa-circle-play"></i>
+                <span>Сессия</span>
+            </button>
+            <button class="nav-btn" data-target="screen-archive" id="nav-btn-archive">
+                <i class="fa-solid fa-box-archive"></i>
+                <span>Архив</span>
+            </button>
+        </nav>
+
+        <!-- DETAIL MODAL FOR ARCHIVED ENTRIES -->
+        <div class="modal-backdrop hidden" id="detail-modal">
+            <div class="modal-card glass-card" style="max-height: 85vh; overflow-y: auto;">
+                <div class="modal-header">
+                    <h3 id="detail-modal-title">Детали сессии</h3>
+                    <button class="btn-icon" id="btn-close-detail-modal"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="modal-body" id="detail-modal-body">
+                    <!-- Loaded dynamically -->
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-danger" id="btn-delete-archive-item">
+                        <i class="fa-solid fa-trash-can"></i> Удалить сессию
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- App Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
