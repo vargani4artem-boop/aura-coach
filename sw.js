@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aura-coach-cache-v10';
+const CACHE_NAME = 'aura-coach-cache-v11';
 const ASSETS_TO_CACHE = [
     './',
     './index.html',
