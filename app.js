@@ -11,8 +11,8 @@ const QUESTIONS = [
     "Мои действия",
     "Успешные действия",
     "Меняют ли тебя эти решения?",
-    "Каков будет твой следующий шаг?",
-    "Каков будет твой следующий шаг после следующего шага?"
+    "Какой будет твой следующий шаг?",
+    "Какой будет твой первый шаг?"
 ];
 
 const STEP_KEYS = [
@@ -24,7 +24,7 @@ const STEP_KEYS = [
     "wins",
     "change",
     "nextStep",
-    "afterNextStep"
+    "firstStep"
 ];
 
 const STEP_LABELS = [
@@ -36,7 +36,7 @@ const STEP_LABELS = [
     "Успешные действия",
     "Меняют ли тебя эти решения?",
     "Следующий шаг",
-    "Шаг после следующего шага"
+    "Первый шаг"
 ];
 
 // --- 4 DYNAMICS SPHERES ---
@@ -146,7 +146,7 @@ function setupEventListeners() {
     const cancelSessionBtn = document.getElementById("btn-cancel-session");
     if (cancelSessionBtn) {
         cancelSessionBtn.addEventListener("click", () => {
-            if (confirm("Отменить текущую сессию? Ваши ответы не будут сохранены.")) {
+            if (confirm("Отменить текущую сессию? Твои ответы не будут сохранены.")) {
                 resetCurrentSession();
             }
         });
@@ -312,15 +312,15 @@ function getPlaceholderForStep(index) {
     const sphere = SPHERES[state.currentSession.sphereId] || { name: "жизни" };
     switch(index) {
         case 0: return `Например, вопрос в сфере «${sphere.name}»...`;
-        case 1: return "Опишите ваше идеальное видение результата...";
-        case 2: return "Какую ценность, свободу или выгоду вы от этого получите?";
+        case 1: return "Опиши свое идеальное видение результата...";
+        case 2: return "Какую ценность, свободу или выгоду ты от этого получишь?";
         case 3: return "В чем высший смысл этой цели? Зачем большему это нужно?";
         case 4: return "Какие конкретные действия необходимо предпринять?";
-        case 5: return "Что у вас уже получалось раньше в подобных делах?";
-        case 6: return "Меняют ли вас эти решения как личность?";
-        case 7: return "Какой ваш самый первый конкретный шаг?";
-        case 8: return "Что вы сделаете сразу после первого шага?";
-        default: return "Напишите ответ...";
+        case 5: return "Что у тебя уже получалось раньше в подобных делах?";
+        case 6: return "Меняют ли тебя эти решения как личность?";
+        case 7: return "Какой твой следующий шаг?";
+        case 8: return "Какой твой первый шаг?";
+        default: return "Напиши ответ...";
     }
 }
 
@@ -475,7 +475,7 @@ function openSessionDetailModal(session) {
         deleteBtn.replaceWith(newDeleteBtn);
         
         newDeleteBtn.addEventListener("click", () => {
-            if (confirm("Вы уверены, что хотите безвозвратно удалить эту сессию из архива?")) {
+            if (confirm("Ты уверен, что хочешь безвозвратно удалить эту сессию из архива?")) {
                 state.sessions = state.sessions.filter(s => s.id !== session.id);
                 saveStateToStorage();
                 document.getElementById("detail-modal").classList.add("hidden");
